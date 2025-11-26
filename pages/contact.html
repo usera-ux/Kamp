@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Казахстанская ассоциация профессиональных маркетологов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="/style.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --primary-light: #3a6bc8;
+            --secondary: #f8f9fa;
+            --accent: #ff6b35;
+            --accent-light: #ff8a65;
+            --dark: #2d3748;
+            --light: #ffffff;
+            --gray: #718096;
+            --gradient: linear-gradient(135deg, #2c5aa0 0%, #3a6bc8 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6b35 0%, #ff8a65 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Glass Header */
+        .glass-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(44, 90, 160, 0.1);
+            z-index: 1000;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Main Navigation */
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+            margin-left: 20px;
+        }
+
+        .lang-btn {
+            padding: 5px 10px;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Contacts Page Styles */
+        .contacts-hero {
+            background: var(--gradient);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+        
+        .contacts-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .contacts-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .contacts-content {
+            padding: 80px 0;
+        }
+        
+        .contacts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            margin-bottom: 25px;
+        }
+        
+        .contact-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .contact-item p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-form h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .privacy-notice {
+            margin: 20px 0;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .submit-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 60px 0;
+            background: var(--secondary);
+        }
+        
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .city-map-layout {
+            display: grid;
+            grid-template-columns: 1fr 0px;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .map-visual {
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interactive-map {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+        
+        .locations-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .location-category h3 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .location-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .location-list li {
+            padding: 8px 0;
+            color: var(--dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .location-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .location-list li:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .location-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .map-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .main-address h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        .main-address p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        
+        .view-map-btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .view-map-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 90, 160, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .nav-main {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .contacts-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .city-map-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .locations-sidebar {
+                max-height: none;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 25px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contacts-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .contacts-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contacts-hero p {
+                font-size: 1rem;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .map-visual {
+                height: 400px;
+            }
+            
+            .map-footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .locations-sidebar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+   <header class="glass-header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <div style="font-weight: 900; font-size: 30px;">KAMP</div>
+            </a>
+            
+            <nav class="nav-main">
+                <a href="/?lang=ru" class="nav-link">Главная</a>
+                <a href="./news.html" class="nav-link">Новости</a>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Обучение</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-submenu">
+                            <a href="#?lang=ru" class="dropdown-item dropdown-toggle">Шаблоны для маркетологов</a>
+                            <div class="dropdown-submenu-content">
+                                <a href="/project/templates/powerpoint-templates.html" class="dropdown-item">Шаблоны Microsoft Office PowerPoint для презентаций</a>
+                                <a href="/project/templates/question.html" class="dropdown-item">Шаблоны анкет для опросов</a>
+                                <a href="/project/templates/marketing-analysis.html" class="dropdown-item">Шаблоны маркетинговых анализов</a>
+                                <a href="/project/templates/marketing-plans.html" class="dropdown-item">Шаблоны маркетинговых планов</a>
+                                <a href="/project/templates/sales-analysis.html" class="dropdown-item">Шаблоны анализа продаж</a>
+                                <a href="/project/templates/briefs.html" class="dropdown-item">Шаблоны брифов</a>
+                            </div>
+                        </div>
+                        <a href="./library.html" class="dropdown-item">Литература</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./about.html" class="nav-link">О Нас</a>
+                    <div class="dropdown-menu">
+                        <a href="./deyatelnost.html" class="dropdown-item">Деятельность ассоциации</a>
+                        <a href="./ustav.html" class="dropdown-item">Устав</a>
+                        <a href="./about.html" class="dropdown-item">Структура</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./contact.html" class="nav-link">Контакты</a>
+                    <div class="dropdown-menu">
+                        <a href="./contact.html" class="dropdown-item">Обратная связь</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Проекты</a>
+                    <div class="dropdown-menu">
+                        <a href="./vystavka.html" class="dropdown-item">Выставки</a>
+                        <a href="./seminar.html" class="dropdown-item">Семинары</a>
+                        <a href="./images.html" class="dropdown-item">Фотогалерея</a>
+                        <a href="./images.html" class="dropdown-item">Видеоархив</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="lang-switcher">
+                <a href="/?lang=ru" class="lang-btn">RU</a>
+                <a href="/?lang=kz" class="lang-btn">KZ</a>
+                <a href="/?lang=en" class="lang-btn">EN</a>
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </div>
+</header>
+
+
+    <!-- Contacts Hero Section -->
+    <section class="contacts-hero">
+        <div class="container">
+            <h1>Свяжитесь с нами</h1>
+            <p>Мы всегда рады ответить на ваши вопросы и помочь с любыми запросами. Свяжитесь с нами удобным для вас способом.</p>
+        </div>
+    </section>
+
+    <!-- Contacts Content -->
+    <section class="contacts-content">
+        <div class="contacts-container">
+            <div class="contact-info">
+                <h2>Свяжитесь с нами</h2>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <h3>Адрес</h3>
+                        <p>г. Нур-Султан, Kamp Kamp</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Телефон</h3>
+                        <p>+7 (777) 777-77-77</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Электронная почта</h3>
+                        <p>info@kamp.kz</p>
+                    </div>
+                </div>
+                
+                <hr style="margin: 30px 0; border: none; border-top: 1px solid #e2e8f0;">
+                
+                <h3>Подписывайтесь на нас:</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link"><img src="https://cdn-icons-png.flaticon.com/128/4138/4138124.png" width="50" alt="Facebook"></a>
+                    <a href="#" class="social-link"><img src="https://cdn-icons-png.flaticon.com/128/3670/3670051.png" width="45" alt="Twitter"></a>
+                    <a href="#" class="social-link"><img src="https://cdn-icons-png.flaticon.com/128/2111/2111646.png" width="45" alt="Telegram"></a>
+                    <a href="#" class="social-link"><img src="https://cdn-icons-png.flaticon.com/128/3670/3670151.png" width="45" alt="LinkedIn"></a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h2>Отправьте сообщение</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Электронная почта</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" class="form-control" required></textarea>
+                    </div>
+                    <div class="privacy-notice">
+                        Отправляя форму, вы соглашаетесь на обработку ваших персональных данных KAMP в соответствии с Политикой конфиденциальности.
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="map-container">
+            <div class="city-map-layout">
+                <div class="map-visual">
+                    <div class="interactive-map">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2503.215715402936!2d71.42796827662718!3d51.12821997172289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4245841d2d8a3b9d%3A0x873a3674d1c6d6a1!2z0L_RgNC-0YHQv9C10LrRgiDQnNCw0L3QuNC70LjQu9C40Log0K3QuywgNTUsINCQ0YHRgtCw0L3QsCwg0JDQtdC20LTRg9C90LDRgNC-0LLRgdC60LDRjyDQvtCx0LvQsNGB0YLRjCwgMDIwMDAw!5e0!3m2!1sru!2skz!4v1703412345678!5m2!1sru!2skz" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; border-radius: 12px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+                
+             
+       
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark); color: white; padding: 40px 0; text-align: center;">
+        <div class="container">
+            <p>Казахстанская ассоциация профессиональных маркетологов</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Астана 2023</p>
+        </div>
+    </footer>
+
+    <script>
+   
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMain = document.querySelector('.nav-main');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMain.style.display = navMain.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виды деятельности - KAMP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --primary-light: #3a6bc8;
+            --secondary: #f8f9fa;
+            --accent: #ff6b35;
+            --accent-light: #ff8a65;
+            --dark: #2d3748;
+            --light: #ffffff;
+            --gray: #718096;
+            --gradient: linear-gradient(135deg, #2c5aa0 0%, #3a6bc8 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6b35 0%, #ff8a65 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(44, 90, 160, 0.05);
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+        
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 10%;
+            animation-delay: 6s;
+        }
+        
+        .shape-4 {
+            width: 180px;
+            height: 180px;
+            top: 20%;
+            left: 70%;
+            animation-delay: 9s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(10px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+        }
+        
+        /* Glass Header */
+        .glass-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(44, 90, 160, 0.1);
+            z-index: 1000;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Main Navigation */
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+            margin-left: 20px;
+        }
+
+        .lang-btn {
+            padding: 5px 10px;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Hero Section */
+        .activities-hero {
+            background: var(--gradient);
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .activities-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .activities-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        /* Activities Section */
+        .activities-section {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 70px;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(44, 90, 160, 0.1);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary-light);
+        }
+        
+        .activity-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .activity-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .activity-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .activity-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(44, 90, 160, 0.05);
+            line-height: 1;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(44, 90, 160, 0.3);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .container{
+            text-align: center;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .nav-main {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .activities-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .activities-hero {
+                padding: 150px 0 80px;
+                margin-top: 60px;
+            }
+            
+            .activities-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .activities-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .activities-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .activity-card {
+                padding: 30px 25px;
+            }
+            
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .activities-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .stat-item h3 {
+                font-size: 2.5rem;
+            }
+            
+            .activity-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+
+    <header class="glass-header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <div style="font-weight: 900; font-size: 30px;">KAMP</div>
+            </a>
+            
+            <nav class="nav-main">
+                <a href="/?lang=ru" class="nav-link">Главная</a>
+                <a href="./news.html" class="nav-link">Новости</a>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Обучение</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-submenu">
+                            <a href="#?lang=ru" class="dropdown-item dropdown-toggle">Шаблоны для маркетологов</a>
+                            <div class="dropdown-submenu-content">
+                                <a href="/project/templates/powerpoint-templates.html" class="dropdown-item">Шаблоны Microsoft Office PowerPoint для презентаций</a>
+                                <a href="/project/templates/question.html" class="dropdown-item">Шаблоны анкет для опросов</a>
+                                <a href="/project/templates/marketing-analysis.html" class="dropdown-item">Шаблоны маркетинговых анализов</a>
+                                <a href="/project/templates/marketing-plans.html" class="dropdown-item">Шаблоны маркетинговых планов</a>
+                                <a href="/project/templates/sales-analysis.html" class="dropdown-item">Шаблоны анализа продаж</a>
+                                <a href="/project/templates/briefs.html" class="dropdown-item">Шаблоны брифов</a>
+                            </div>
+                        </div>
+                        <a href="./library.html" class="dropdown-item">Литература</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./about.html" class="nav-link">О Нас</a>
+                    <div class="dropdown-menu">
+                        <a href="./deyatelnost.html" class="dropdown-item">Деятельность ассоциации</a>
+                        <a href="./ustav.html" class="dropdown-item">Устав</a>
+                        <a href="./about.html" class="dropdown-item">Структура</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./contact.html" class="nav-link">Контакты</a>
+                    <div class="dropdown-menu">
+                        <a href="./contact.html" class="dropdown-item">Обратная связь</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Проекты</a>
+                    <div class="dropdown-menu">
+                        <a href="./vystavka.html" class="dropdown-item">Выставки</a>
+                        <a href="./seminar.html" class="dropdown-item">Семинары</a>
+                        <a href="./images.html" class="dropdown-item">Фотогалерея</a>
+                        <a href="./images.html" class="dropdown-item">Видеоархив</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="lang-switcher">
+                <a href="/?lang=ru" class="lang-btn">RU</a>
+                <a href="/?lang=kz" class="lang-btn">KZ</a>
+                <a href="/?lang=en" class="lang-btn">EN</a>
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </div>
+</header>
+    
+    <section class="activities-hero">
+        <div class="container">
+           
+            <h1>Виды деятельности ассоциации</h1>
+            <p>Комплексный подход к развитию маркетинга в Казахстане через реализацию ключевых направлений деятельности</p>
+        </div>
+    </section>
+
+
+    <section class="activities-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Основные направления</h2>
+                <p>Для реализации целей и задач, Ассоциация осуществляет следующие виды деятельности</p>
+            </div>
+            
+            <div class="activities-grid">
+                <!-- Activity 1 -->
+                <div class="activity-card animate-on-scroll">
+                    <div class="activity-number">01</div>
+                    <div class="activity-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Совместные проекты</h3>
+                    <p>Осуществление совместных коммерческих и некоммерческих проектов, в том числе на основе грантов для развития маркетинговой экосистемы Казахстана.</p>
+                </div>
+                
+                <!-- Activity 2 -->
+                <div class="activity-card animate-on-scroll">
+                    <div class="activity-number">02</div>
+                    <div class="activity-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Образовательные программы</h3>
+                    <p>Проведение конференций и семинаров, разработка и осуществление программ обучения персонала для повышения квалификации маркетологов.</p>
+                </div>
+                
+                <!-- Activity 3 -->
+                <div class="activity-card animate-on-scroll">
+                    <div class="activity-number">03</div>
+                    <div class="activity-icon">
+                        <i class="fas fa-scale-balanced"></i>
+                    </div>
+                    <h3>Профессиональные стандарты</h3>
+                    <p>Разработка профессиональных кодексов и стандартов для обеспечения высокого качества маркетинговых услуг в Казахстане.</p>
+                </div>
+                
+                <!-- Activity 4 -->
+                <div class="activity-card animate-on-scroll">
+                    <div class="activity-number">04</div>
+                    <div class="activity-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Медиа и публикации</h3>
+                    <p>Выпуск совместных периодических изданий, совместная подготовка выступлений в СМИ для популяризации маркетинга как профессии.</p>
+                </div>
+                
+                <!-- Activity 5 -->
+                <div class="activity-card animate-on-scroll">
+                    <div class="activity-number">05</div>
+                    <div class="activity-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>Патриотическое воспитание</h3>
+                    <p>Участие в организации мероприятий, связанных с патриотическим воспитанием молодежи и формированием национальной идентичности.</p>
+                </div>
+                
+                <!-- Activity 6 -->
+                <div class="activity-card animate-on-scroll">
+                    <div class="activity-number">06</div>
+                    <div class="activity-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Продвижение брендов</h3>
+                    <p>Создание условий для продвижения казахстанских брендов и содействие расширению экспорта продукции казахстанских предприятий.</p>
+                </div>
+                
+                <!-- Activity 7 -->
+                <div class="activity-card animate-on-scroll">
+                    <div class="activity-number">07</div>
+                    <div class="activity-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Инновационная деятельность</h3>
+                    <p>Другие виды деятельности, не противоречащие действующему законодательству РК, направленные на развитие маркетинговой отрасли.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Присоединяйтесь к нашей ассоциации</h2>
+                <p>Станьте частью профессионального сообщества маркетологов Казахстана и получите доступ к уникальным возможностям для развития</p>
+                <div class="cta-buttons">
+                    <a href="./contact.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Вступить в ассоциацию
+                    </a>
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <footer>
+        <div class="container">
+            <p>Казахстанская ассоциация профессиональных маркетологов</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Астана 2023</p>
+        </div>
+    </footer>
+
+    <script>
+  
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMain = document.querySelector('.nav-main');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMain.style.display = navMain.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+
+  
+        document.addEventListener('DOMContentLoaded', function() {
+            const activityCards = document.querySelectorAll('.activity-card');
+            activityCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+    <script src="/script.js"></script>
+</body>
+</html>

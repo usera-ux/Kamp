@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Казахстанская ассоциация профессиональных маркетологов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-content">
+            <h1 class="welcome-title">Welcome</h1>
+            <p class="welcome-subtitle">Казахстанская ассоциация профессиональных маркетологов</p>
+        </div>
+    </div>
+
+  
+    
+    <div class="animated-bg">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+  <header class="glass-header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <div style="font-weight: 900; font-size: 30px;">KAMP</div>
+            </a>
+            
+            <nav class="nav-main">
+                <a href="/?lang=ru" class="nav-link">Главная</a>
+
+                <div class="dropdown">
+                    <a href="./pages/about.html" class="nav-link">О Нас</a>
+                    <div class="dropdown-menu">
+                        <a href="./pages/deyatelnost.html" class="dropdown-item">Деятельность ассоциации</a>
+                        <a href="./pages/ustav.html" class="dropdown-item">Устав</a>
+                        <a href="./pages/about.html" class="dropdown-item">Структура</a>
+                    </div>
+                </div>
+                <a href="./pages/news.html" class="nav-link">Новости</a>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Обучение</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-submenu">
+                            <a href="#?lang=ru" class="dropdown-item dropdown-toggle">Шаблоны для маркетологов</a>
+                            <div class="dropdown-submenu-content">
+                                <a href="./project/templates/powerpoint-templates.html" class="dropdown-item">Шаблоны Microsoft Office PowerPoint для презентаций</a>
+                                <a href="./project/templates/question.html" class="dropdown-item">Шаблоны анкет для опросов</a>
+                                <a href="./project/templates/marketing-analytics-templates.html" class="dropdown-item">Шаблоны маркетинговых анализов</a>
+                                <a href="./project/templates/marketing-plans.html" class="dropdown-item">Шаблоны маркетинговых планов</a>
+                                <a href="./project/templates/sales-analysis.html" class="dropdown-item">Шаблоны анализа продаж</a>
+                                <a href="./project/templates/briefs.html" class="dropdown-item">Шаблоны брифов</a>
+                            </div>
+                        </div>
+                        <a href="./pages/library.html" class="dropdown-item">Литература</a>
+                    </div>
+                </div>
+                
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Проекты</a>
+                    <div class="dropdown-menu">
+                        <a href="./pages/vystavka.html" class="dropdown-item">Выставки</a>
+                        <a href="./pages/seminar.html" class="dropdown-item">Семинары</a>
+                        <a href="./pages/images.html" class="dropdown-item">Фотогалерея</a>
+                        <a href="./pages/images.html" class="dropdown-item">Видеоархив</a>
+                    </div>
+                </div>
+
+                  <div class="dropdown">
+                    <a href="./pages/contact.html" class="nav-link">Контакты</a>
+                    <div class="dropdown-menu">
+                        <a href="./pages/contact.html" class="dropdown-item">Обратная связь</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="lang-switcher">
+                <a href="/?lang=ru" class="lang-btn">RU</a>
+                <a href="/?lang=kz" class="lang-btn">KZ</a>
+                <a href="/?lang=en" class="lang-btn">EN</a>
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </div>
+</header>
+
+
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide slide-1 active"></div>
+            <div class="slide slide-2"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Казахстанская Ассоциация<br>
+                    профессиональных маркетологов
+                </h1>
+                <p class="hero-subtitle">
+                    Общественная организация, целью которой является создание максимальных условий 
+                    для внедрения передовых методов маркетинга и продвижения товаров и услуг. 
+                    Мы объединяем ведущих специалистов для развития профессионального сообщества.
+                </p>
+                <div class="cta-buttons">
+                    <a href="./pages/contact.html" class="btn btn-primary">Вступить в ассоциацию</a>
+                    <a href="./pages/about.html" class="btn btn-secondary">Узнать больше о нас</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Наши основные направления</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/128/9192/9192380.png" width="50px" alt=""></div>
+                    <h3 class="card-title">Профессиональное развитие</h3>
+                    <p>Организация семинаров, тренингов и мастер-классов от ведущих экспертов в области маркетинга</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/128/6242/6242793.png" width="45px" alt=""></div>
+                    <h3 class="card-title">Деловое сообщество</h3>
+                    <p>Создание площадки для нетворкинга и обмена опытом между профессионалами индустрии</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/128/16829/16829216.png" width="50px" alt=""></div>
+                    <h3 class="card-title">Стандарты качества</h3>
+                    <p>Разработка и продвижение профессиональных стандартов в области маркетинга Казахстана</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="events">
+        <div class="container">
+            <h2 class="section-title">Ближайшие мероприятия</h2>
+            <div class="events-timeline">
+                <div class="event-item">
+                    <div class="event-date">19 декабря 2023</div>
+                    <h3>Тренинг «Делай Бренд!»</h3>
+                    <p>Технологии создания и управления успешным брендом. Овладение инструментами брендинга.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">27 декабря 2023</div>
+                    <h3>Новогодний маркетинг</h3>
+                    <p>Стратегии праздничного продвижения и увеличения продаж в преддверии новогодних праздников.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">4 января 2024</div>
+                    <h3>LEAN-marketing</h3>
+                    <p>Маркетинг, создающий реальную ценность для бизнеса. Исключение потерь и оптимизация процессов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="poll-section">
+        <div class="container">
+            <div class="compact-poll">
+                <div class="poll-header">
+                    <div class="poll-icon">?</div>
+                    <h3 class="poll-question">Какая тема для вас наиболее актуальна в ближайшее время?</h3>
+                </div>
+                
+                <div class="poll-options">
+                    <div class="poll-option" data-option="1">
+                        <div class="option-check"></div>
+                        <span>Разработка стратегии и плана маркетинга</span>
+                    </div>
+                    <div class="poll-option" data-option="2">
+                        <div class="option-check"></div>
+                        <span>Как стать эффективным директором по маркетингу?</span>
+                    </div>
+                    <div class="poll-option" data-option="3">
+                        <div class="option-check"></div>
+                        <span>Организация эффективных деловых мероприятий своими силами</span>
+                    </div>
+                    <div class="poll-option" data-option="4">
+                        <div class="option-check"></div>
+                        <span>Маркетинговые исследования своими силами от А до Я </span>
+                    </div>
+                </div>
+                
+                <div class="poll-footer">
+                    <button class="poll-btn" disabled>Голосовать</button>
+                </div>
+                
+                <div class="poll-results" style="display: none;">
+                    <div class="result-item">
+                        <div class="result-bar">
+                            <div class="result-fill" data-width="42"></div>
+                        </div>
+                        <div class="result-label">
+                            <span>Разработка стратегии и плана маркетинга</span>
+                            <span>42%</span>
+                        </div>
+                    </div>
+                        <div class="result-item">
+                            <div class="result-bar">
+                                <div class="result-fill" data-width="28"></div>
+                            </div>
+                            <div class="result-label">
+                                <span>Как стать эффективным директором по маркетингу?</span>
+                                <span>28%</span>
+                            </div>
+                        </div>
+                    <div class="result-item">
+                        <div class="result-bar">
+                            <div class="result-fill" data-width="18"></div> 
+                            </div>
+                            <div class="result-label">
+                                <span>Организация эффективных деловых мероприятий своими силами</span>
+                                <span>18%</span>
+                            </div>
+                        </div>
+                    <div class="result-item">
+                        <div class="result-bar">
+                            <div class="result-fill" data-width="12"></div>
+                        </div>
+                        <div class="result-label">
+                            <span>Маркетинговые исследования своими силами от А до Я </span>
+                            <span>12%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="accordion-section">
+        <div class="container">
+            <h2 class="section-title">Дополнительная информация</h2>
+            <div class="accordion-container">
+           
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <span class="accordion-icon"><img src="https://cdn-icons-png.flaticon.com/128/16490/16490963.png" width="50px" alt=""></span>
+                            Полезные ресурсы
+                        </div>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-links">
+                            <a href="./pages/experts.html" class="accordion-link">
+                                <span class="link-text">Мнение экспертов</span>
+                            </a>
+                            <a href="./pages/library.html" class="accordion-link">
+                                <span class="link-text">Профессиональная литература</span>
+                            </a>
+                            <a href="/plan" class="accordion-link">
+                                <span class="link-text">Маркетинговые планы</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+        
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <span class="accordion-icon"><img src="https://cdn-icons-png.flaticon.com/128/10191/10191452.png" width="50px" alt=""></span>
+                            Об ассоциации
+                        </div>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-links">
+                            <a href="./pages/deyatelnost.html" class="accordion-link">
+                                <span class="link-text">Деятельность ассоциации</span>
+                            </a>
+                            <a href="./pages/ustav.html" class="accordion-link">
+                                <span class="link-text">Устав ассоциации</span>
+                            </a>
+                           
+                        </div>
+                    </div>
+                </div>
+
+              
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <span class="accordion-icon"><img src="https://cdn-icons-png.flaticon.com/128/16930/16930710.png" width="50px" alt=""></span>
+                            Участие и контакты
+                        </div>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-links">
+                            <a href="./pages/images.html" class="accordion-link">
+                                <span class="link-text">Вступление для физических лиц</span>
+                            </a>
+                            <a href="./pages/images.html" class="accordion-link">
+                                <span class="link-text">Вступление для юридических лиц</span>
+                            </a>
+                            <a href="./pages/images.html" class="accordion-link">
+                                <span class="link-text">Часто задаваемые вопросы</span>
+                            </a>
+                            <a href="./pages/contact.html" class="accordion-link">
+                                <span class="link-text">Обратная связь</span>
+                            </a>
+                            <a href="./pages/images.html" class="accordion-link">
+                                <span class="link-text">Фотогалерея</span>
+                            </a>
+                            <a href="./pages/images.html" class="accordion-link">
+                                <span class="link-text">Видеоархив</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="partners">
+        <div class="container">
+            <h2 class="section-title">Наши партнеры</h2>
+            <div class="partners-scroll">
+                <div class="partner-logo">
+                    <img src="https://hh.ru/employer-logo/2493021.png" alt="Cabmarket">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://hh.ru/employer-logo/2493021.png" alt="BM Consulting">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://hh.ru/employer-logo/2493021.png" alt="BMC Sales">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://hh.ru/employer-logo/2493021.png" alt="Cabmarket">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://hh.ru/employer-logo/2493021.png" alt="BM Consulting">
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <footer style="background: var(--dark); color: white; padding: 40px 0; text-align: center;">
+        <div class="container">
+            <p>Казахстанская ассоциация профессиональных маркетологов</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Астана 2023</p>
+        </div>
+    </footer>
+
+
+    <a href="./pages/contact.html" class="floating-cta">Вступить в ассоциацию →</a>
+
+    <script>
+ 
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        
+     
+        const hasSeenWelcome = localStorage.getItem('hasSeenWelcome');
+        
+        if (!hasSeenWelcome) {
+            
+            setTimeout(() => {
+                welcomeOverlay.classList.add('hidden');
+                localStorage.setItem('hasSeenWelcome', 'true');
+            }, 3000)
+        } else {
+            
+            welcomeOverlay.style.display = 'none';
+        }
+
+   
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+      
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        setInterval(nextSlide, 5000);
+
+     
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            
+            header.addEventListener('click', () => {
+               
+                accordionItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+          
+                item.classList.toggle('active');
+            });
+        });
+
+   
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .event-item, .accordion-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+
+        const pollOptions = document.querySelectorAll('.poll-option');
+        const pollBtn = document.querySelector('.poll-btn');
+        const pollResults = document.querySelector('.poll-results');
+        const pollStats = document.querySelector('.poll-stats');
+
+        let hasVoted = false;
+
+        pollOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                if (hasVoted) return;
+                
+               
+                pollOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                
+                this.classList.add('selected');
+                
+             
+                pollBtn.disabled = false;
+            });
+        });
+
+        pollBtn.addEventListener('click', function() {
+            if (hasVoted) return;
+            
+            const selectedOption = document.querySelector('.poll-option.selected');
+            
+            if (selectedOption) {
+                hasVoted = true;
+                
+             
+                pollResults.style.display = 'block';
+                pollBtn.textContent = '✓ Голос учтен';
+                pollBtn.style.background = '#10b981';
+                pollBtn.disabled = true;
+                
+                
+                const currentVotes = parseInt(pollStats.textContent);
+                pollStats.textContent = (currentVotes + 1) + ' голосов';
+                
+                
+                setTimeout(() => {
+                    const resultFills = document.querySelectorAll('.result-fill');
+                    resultFills.forEach(fill => {
+                        const width = fill.getAttribute('data-width') + '%';
+                        fill.style.width = width;
+                    });
+                }, 100);
+            }
+        });
+
+        
+        const partnersScroll = document.querySelector('.partners-scroll');
+        partnersScroll.addEventListener('mouseenter', () => {
+            partnersScroll.style.animationPlayState = 'paused';
+        });
+        
+        partnersScroll.addEventListener('mouseleave', () => {
+            partnersScroll.style.animationPlayState = 'running';
+        });
+
+       
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMain = document.querySelector('.nav-main');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMain.style.display = navMain.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+      
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdowns = document.querySelectorAll('.dropdown, .modern-dropdown, .nested-dropdown');
+            
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('mouseenter', function() {
+                    const menu = this.querySelector('.dropdown-menu, .modern-menu, .nested-menu');
+                    if (menu) {
+                        menu.style.display = 'block';
+                        menu.style.opacity = '1';
+                        menu.style.visibility = 'visible';
+                    }
+                });
+                
+                dropdown.addEventListener('mouseleave', function() {
+                    const menu = this.querySelector('.dropdown-menu, .modern-menu, .nested-menu');
+                    if (menu) {
+                        setTimeout(() => {
+                            if (!menu.matches(':hover') && !this.matches(':hover')) {
+                                menu.style.display = 'none';
+                                menu.style.opacity = '0';
+                                menu.style.visibility = 'hidden';
+                            }
+                        }, 100);
+                    }
+                });
+            });
+
+        
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.modern-dropdown') && !e.target.closest('.nested-dropdown')) {
+                    document.querySelectorAll('.modern-menu, .nested-menu').forEach(menu => {
+                        menu.style.display = 'none';
+                        menu.style.opacity = '0';
+                        menu.style.visibility = 'hidden';
+                    });
+                }
+            });
+
+         
+            document.querySelectorAll('.modern-item, .menu-card').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    document.querySelectorAll('.modern-menu, .nested-menu').forEach(menu => {
+                        menu.style.display = 'none';
+                        menu.style.opacity = '0';
+                        menu.style.visibility = 'hidden';
+                    });
+                });
+            });
+        });
+      
+document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+    const navMain = document.querySelector('.nav-main');
+    navMain.classList.toggle('mobile-open');
+});
+
+
+document.querySelectorAll('.dropdown-toggle').forEach(function(toggle) {
+    toggle.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768) {
+            e.preventDefault();
+            const submenu = this.nextElementSibling;
+            submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+        }
+    });
+});
+    </script>
+</body>
+</html>

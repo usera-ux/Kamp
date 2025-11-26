@@ -1,0 +1,124 @@
+{
+  "templates": [
+    {
+      "id": 1,
+      "title": "Business Services Conference",
+      "description": "Профессиональный шаблон для бизнес-конференций и презентаций услуг",
+      "type": "business",
+      "slides": 25,
+      "color": "Светло-серый",
+      "category": "Бизнес",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_services_conference_0.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_services_conference_0.pptx"
+    },
+    {
+      "id": 2,
+      "title": "Business Models Report",
+      "description": "Элегантный шаблон для отчетов о бизнес-моделях и аналитики",
+      "type": "report",
+      "slides": 30,
+      "color": "Золотой",
+      "category": "Отчет",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_models_report.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_models_report.pptx"
+    },
+    {
+      "id": 3,
+      "title": "Business 4",
+      "description": "Современный дизайн для корпоративных презентаций",
+      "type": "business",
+      "slides": 20,
+      "color": "Охра",
+      "category": "Корпоративный",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_2.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_2.pptx"
+    },
+    {
+      "id": 4,
+      "title": "Business 3",
+      "description": "Чистый и минималистичный дизайн для деловых встреч",
+      "type": "business",
+      "slides": 18,
+      "color": "Светло-синий",
+      "category": "Минимализм",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_1_0(1).pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_1_0(1).pptx"
+    },
+    {
+      "id": 5,
+      "title": "Business 2",
+      "description": "Теплый и привлекательный дизайн для клиентских презентаций",
+      "type": "business",
+      "slides": 22,
+      "color": "Бело-коричневый",
+      "category": "Клиентский",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_1.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_1.pptx"
+    },
+    {
+      "id": 6,
+      "title": "Business 1",
+      "description": "Свежий и экологичный дизайн для стартапов и инноваций",
+      "type": "business",
+      "slides": 24,
+      "color": "Бело-зеленый",
+      "category": "Стартап",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_0.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business_0.pptx"
+    },
+    {
+      "id": 7,
+      "title": "Business",
+      "description": "Классический бизнес-шаблон с современными элементами",
+      "type": "business",
+      "slides": 28,
+      "color": "Голубой",
+                "category": "Классика",
+                "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/business.pptx"
+    },
+    {
+      "id": 8,
+      "title": "Brochure 1",
+      "description": "Креативный дизайн для брошюр и арт-презентаций",
+      "type": "art",
+      "slides": 16,
+      "color": "Серый",
+      "category": "Креатив",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/brochure_4.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/brochure_4.pptx"
+    },
+    {
+      "id": 9,
+      "title": "Brochure",
+      "description": "Яркий и привлекательный шаблон для маркетинговых материалов",
+      "type": "art",
+      "slides": 20,
+      "color": "Зеленый",
+      "category": "Маркетинг",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/brochure_3.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/brochure_3.pptx"
+    },
+    {
+      "id": 10,
+      "title": "Blue Reflection",
+      "description": "Профессиональный шаблон с глубоким синим дизайном",
+      "type": "conference",
+      "slides": 26,
+      "color": "Синий",
+      "category": "Профессиональный",
+      "imageUrl": "https://i.pinimg.com/736x/a9/2b/d3/a92bd37c66bb6d810e0c0ca7be714e5e.jpg",
+      "viewUrl": "https://view.officeapps.live.com/op/view.aspx?src=http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/blue_reflection.pptx",
+      "downloadUrl": "http://kamp.kz//files/sites/1369648304051529/files/widgets/book-catalog/1413444354171796/ru/blue_reflection.pptx"
+    }
+  ]
+}

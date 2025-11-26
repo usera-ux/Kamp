@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книги по продажам - KAMP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+       body {
+        background: var(--light);
+        color: var(--dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    .books-content {
+        padding: 80px 0;
+        background: transparent; 
+        position: relative;
+        z-index: 1;
+    }
+
+ 
+    .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1; 
+        overflow: hidden;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    }
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(44, 90, 160, 0.05);
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+        
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 10%;
+            animation-delay: 6s;
+        }
+        
+        .shape-4 {
+            width: 180px;
+            height: 180px;
+            top: 20%;
+            left: 70%;
+            animation-delay: 9s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(10px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+        }
+        
+        
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary: #f8fafc;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --dark: #1e293b;
+            --light: #ffffff;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+       
+        
+        /* Glass Header */
+        .glass-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+            z-index: 1000;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            box-shadow: var(--shadow);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Main Navigation */
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            box-shadow: var(--shadow-lg);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid var(--gray-light);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-light);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+            margin-left: 20px;
+        }
+
+        .lang-btn {
+            padding: 5px 10px;
+            border: 1px solid var(--primary);
+            border-radius: 6px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Books Page Styles */
+        .books-hero {
+            background: var(--gradient-hero);
+            color: white;
+            padding: 160px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .books-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.15) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .books-hero::after {
+            content: '📚 💼 📈 🎯 📊';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            opacity: 0.1;
+            white-space: nowrap;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.15; }
+        }
+        
+        .books-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            background: linear-gradient(135deg, #fff 0%, #e0f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .books-hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+       
+        
+        .books-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        
+        .books-header {
+            text-align: center;
+            margin-bottom: 60px;
+            margin-top: 100px;
+        }
+        
+        .books-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .books-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+        }
+        
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .book-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .book-cover {
+            height: 220px;
+            background: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        
+        .book-card:hover .book-cover img {
+            transform: scale(1.05);
+        }
+        
+        .book-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .book-content {
+            padding: 25px;
+        }
+        
+        .book-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--dark);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .book-author::before {
+            content: '👤';
+            font-size: 0.8rem;
+        }
+        
+        .book-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .book-detail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+        
+        .book-detail i {
+            color: var(--accent);
+            width: 16px;
+            text-align: center;
+        }
+        
+        .book-publisher {
+            background: var(--gray-light);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--dark);
+            display: inline-block;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .book-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            width: 100%;
+            justify-content: center;
+            cursor: pointer;
+            background: none;
+            font-family: inherit;
+        }
+        
+        .book-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        
+        /* Book Modal Styles */
+        .book-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .book-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: modalSlideUp 0.3s ease;
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gray-light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .modal-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--gray-light);
+            padding-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-author {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .modal-cover {
+            text-align: center;
+        }
+
+        .modal-cover img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .annotation {
+            background: var(--gray-light);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .annotation h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .annotation p {
+            line-height: 1.8;
+            color: var(--dark);
+        }
+
+        .book-details-modal {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--gray-light);
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--gray-light);
+            color: var(--dark);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray);
+            color: white;
+        }
+
+        .books-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        
+        .page-btn {
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .library-stats {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 80px 0;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .library-stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .nav-main {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .books-hero {
+                padding: 140px 0 60px;
+            }
+            
+            .books-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .books-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .books-hero::after {
+                font-size: 4rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .book-title {
+                font-size: 1.2rem;
+            }
+            
+            .books-title {
+                font-size: 2.2rem;
+            }
+            
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-cover {
+                text-align: center;
+            }
+            
+            .modal-cover img {
+                max-width: 200px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .library-stats {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .books-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .books-title {
+                font-size: 1.8rem;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .book-details-modal {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+   <header class="glass-header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <div style="font-weight: 900; font-size: 30px;">KAMP</div>
+            </a>
+            
+            <nav class="nav-main">
+                <a href="/?lang=ru" class="nav-link">Главная</a>
+                <a href="./news.html" class="nav-link">Новости</a>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Обучение</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-submenu">
+                            <a href="#?lang=ru" class="dropdown-item dropdown-toggle">Шаблоны для маркетологов</a>
+                            <div class="dropdown-submenu-content">
+                                <a href="/project/templates/powerpoint-templates.html" class="dropdown-item">Шаблоны Microsoft Office PowerPoint для презентаций</a>
+                                <a href="/project/templates/question.html" class="dropdown-item">Шаблоны анкет для опросов</a>
+                                <a href="/project/templates/marketing-analysis.html" class="dropdown-item">Шаблоны маркетинговых анализов</a>
+                                <a href="/project/templates/marketing-plans.html" class="dropdown-item">Шаблоны маркетинговых планов</a>
+                                <a href="/project/templates/sales-analysis.html" class="dropdown-item">Шаблоны анализа продаж</a>
+                                <a href="/project/templates/briefs.html" class="dropdown-item">Шаблоны брифов</a>
+                            </div>
+                        </div>
+                        <a href="./library.html" class="dropdown-item">Литература</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./about.html" class="nav-link">О Нас</a>
+                    <div class="dropdown-menu">
+                        <a href="./deyatelnost.html" class="dropdown-item">Деятельность ассоциации</a>
+                        <a href="./ustav.html" class="dropdown-item">Устав</a>
+                        <a href="./about.html" class="dropdown-item">Структура</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./contact.html" class="nav-link">Контакты</a>
+                    <div class="dropdown-menu">
+                        <a href="./contact.html" class="dropdown-item">Обратная связь</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Проекты</a>
+                    <div class="dropdown-menu">
+                        <a href="./vystavka.html" class="dropdown-item">Выставки</a>
+                        <a href="./seminar.html" class="dropdown-item">Семинары</a>
+                        <a href="./images.html" class="dropdown-item">Фотогалерея</a>
+                        <a href="./images.html" class="dropdown-item">Видеоархив</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="lang-switcher">
+                <a href="/?lang=ru" class="lang-btn">RU</a>
+                <a href="/?lang=kz" class="lang-btn">KZ</a>
+                <a href="/?lang=en" class="lang-btn">EN</a>
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </div>
+</header>
+
+    <div class="animated-bg">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+ 
+    <section class="books-content">
+        <div class="books-container">
+            <div class="books-header">
+                <h2 class="books-title">Коллекция книг</h2>
+                <p class="books-subtitle">Актуальные издания для развития профессиональных навыков в продажах и маркетинге</p>
+            </div>
+
+           
+            <div class="books-grid">
+                <!-- Книга 1 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/news/280940_140.jpg" alt="Школа продаж">
+                        <div class="book-badge">Бестселлер</div>
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Школа продаж</h3>
+                        <div class="book-author">А. А. Деревицкий</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск 2012</div>
+                            
+                        </div>
+                        <div class="book-publisher">Альпина Бизнес Букс</div>
+                        <button class="book-link" onclick="openBookModal('book1')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 2 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                       <img src="http://kamp.kz/files/sites/1369648304051529/files/news/283010_140.jpg" alt="Техника продаж крупным клиентам">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Техника продаж крупным клиентам. 111 вопросов и ответов</h3>
+                        <div class="book-author">Лукич Р. М.</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                            
+                        </div>
+                        <div class="book-publisher">Альпина Паблишерз</div>
+                        <button class="book-link" onclick="openBookModal('book2')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 3 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/news/287498_140.jpg" alt="Мастера продаж">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Мастера продаж. 8 проверенных стратегий</h3>
+                        <div class="book-author">М. Кук</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2012</div>
+                           
+                        </div>
+                        <div class="book-publisher">Манн, Иванов и Фербер</div>
+                        <button class="book-link" onclick="openBookModal('book3')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 4 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/314866_140.jpg" alt="Охота на покупателя">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Охота на покупателя. Самоучитель менеджера по продажам</h3>
+                        <div class="book-author">А. А. Деревицкий</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                          
+                        </div>
+                        <div class="book-publisher">Манн, Иванов и Фербер</div>
+                        <button class="book-link" onclick="openBookModal('book4')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 5 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/329478_140.jpg" alt="Мастер звонка">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Мастер звонка. Как объяснять, убеждать, продавать по телефону</h3>
+                        <div class="book-author">Евгений Жигилий</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                           
+                        </div>
+                        <div class="book-publisher">Манн, Иванов и Фербер</div>
+                        <button class="book-link" onclick="openBookModal('book5')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 6 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/335144_140.jpg" alt="Совершенная машина продаж">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Совершенная машина продаж. 12 проверенных стратегий</h3>
+                        <div class="book-author">Ч. Холмс</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                           
+                        </div>
+                        <div class="book-publisher">Альпина Паблишер</div>
+                        <button class="book-link" onclick="openBookModal('book6')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 7 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/312181_140.jpg" alt="Секреты розничной торговли">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Секреты розничной торговли. Вопросы и ответы</h3>
+                        <div class="book-author">А. А. Новаков</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                           
+                        </div>
+                        <div class="book-publisher">Инфра-Инженерия</div>
+                        <button class="book-link" onclick="openBookModal('book7')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 8 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/319512_140.jpg" alt="Управление большими продажами">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Управление большими продажами. СПИН-продажи 3</h3>
+                        <div class="book-author">Рекхэм Н., Р. Рафф</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2012</div>
+                           
+                        </div>
+                        <div class="book-publisher">Гиппо</div>
+                        <button class="book-link" onclick="openBookModal('book8')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 9 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/322451_140.jpg" alt="Взрывной рост продаж">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Взрывной рост продаж в розничном магазине</h3>
+                        <div class="book-author">Д. В. Крутов</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                          
+                        </div>
+                        <div class="book-publisher">Питер</div>
+                        <button class="book-link" onclick="openBookModal('book9')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 10 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/322415_140.jpg" alt="Продажи и производство">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Продажи и производство: враги или партнеры?</h3>
+                        <div class="book-author">К. А. Бакшт</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                          
+                        </div>
+                        <div class="book-publisher">Питер</div>
+                        <button class="book-link" onclick="openBookModal('book10')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 11 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/334535_140.jpg" alt="Жесткие продажи">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Жесткие продажи. Заставьте людей покупать при любых обстоятельствах</h3>
+                        <div class="book-author">Д. Кеннеди</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                          
+                        </div>
+                        <div class="book-publisher">Альпина Паблишер</div>
+                        <button class="book-link" onclick="openBookModal('book11')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 12 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/331756_140.jpg" alt="Кросс-продажи">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Кросс-продажи. Революционные техники продаж</h3>
+                        <div class="book-author">Т. А. Нечепуренко</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск  2013</div>
+                          
+                        </div>
+                        <div class="book-publisher">Омега-Л</div>
+                        <button class="book-link" onclick="openBookModal('book12')">Читать онлайн →</button>
+                    </div>
+                </div>
+
+                <!-- Книга 13 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/353842_140.jpg" alt="Жми на деньги">
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">Жми на деньги! Активные продажи в социальных сетях</h3>
+                        <div class="book-author">В. В. Молодов</div>
+                        <div class="book-details">
+                            <div class="book-detail">Выпуск > 2013</div>
+                           
+                        </div>
+                        <div class="book-publisher">Питер</div>
+                        <button class="book-link" onclick="openBookModal('book13')">Читать онлайн →</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <!-- Пагинация -->
+            <div class="books-pagination">
+                <a href="#" class="page-btn active">1</a>
+                <a href="#" class="page-btn">2</a>
+                <a href="#" class="page-btn">3</a>
+                <a href="#" class="page-btn">→</a>
+            </div>
+        </div>
+    </section>
+
+  
+    <div class="book-modal" id="book1">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBookModal()">×</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Школа продаж</h2>
+                <div class="modal-author">Автор: А. А. Деревицкий</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-cover">
+                    <img src="http://kamp.kz/files/sites/1369648304051529/files/news/280940_140.jpg" alt="Школа продаж">
+                </div>
+                <div class="modal-info">
+                    <div class="annotation">
+                        <h3>Аннотация</h3>
+                        <p>«Школа продаж» — настоящая хрестоматия борьбы с возражениями клиента. Она в увлекательной форме рассказывает обо всех стадиях переговорного процесса и этапах сопротивления клиентов, предлагая конкретные алгоритмы противодействия их возражениям. Уникальная система коммуникативных приемов разработана известным тренером продаж Александром Деревицким на основе его многолетней работы по изучению теории и практики продаж, а также собственного торгового опыта. Она сочетает в себе элементы искусства убеждать, используемые в работе психоаналитиков, дипломатов и даже разведчиков.</p>
+                    </div>
+                    <div class="book-details-modal">
+                        <div class="detail-item">
+                            <div class="detail-label">Год издания</div>
+                            <div class="detail-value">2012</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Количество страниц</div>
+                            <div class="detail-value">336</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Издательство</div>
+                            <div class="detail-value">Альпина Бизнес Букс</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary">Читать онлайн</button>
+                <button class="btn-secondary" onclick="closeBookModal()">Вернуться к списку</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="book-modal" id="book2">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBookModal()">×</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Техника продаж крупным клиентам. 111 вопросов и ответов</h2>
+                <div class="modal-author">Автор: Лукич Р. М.</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-cover">
+                    <img src="http://kamp.kz/files/sites/1369648304051529/files/news/283010_140.jpg" alt="Техника продаж крупным клиентам">
+                </div>
+                <div class="modal-info">
+                    <div class="annotation">
+                        <h3>Аннотация</h3>
+                        <p>Эта книга о том, как повысить эффективность продаж компании, заключая контракты на крупные суммы. Авторы разбирают такие темы, как первичный поиск, работа с входящим потоком клиентов, составление коммерческих предложений крупным клиентам, презентации, переговоры, работа с ценовым возражением и другое.</p>
+                    </div>
+                    <div class="book-details-modal">
+                        <div class="detail-item">
+                            <div class="detail-label">Год издания</div>
+                            <div class="detail-value">2013</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Количество страниц</div>
+                            <div class="detail-value">265</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Издательство</div>
+                            <div class="detail-value">Альпина Паблишерз</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary">Читать онлайн</button>
+                <button class="btn-secondary" onclick="closeBookModal()">Вернуться к списку</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="book-modal" id="book3">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBookModal()">×</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Мастера продаж. 8 проверенных стратегий от лучших продавцов мира</h2>
+                <div class="modal-author">Автор: М. Кук</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-cover">
+                    <img src="http://kamp.kz/files/sites/1369648304051529/files/news/287498_140.jpg" alt="Мастера продаж">
+                </div>
+                <div class="modal-info">
+                    <div class="annotation">
+                        <h3>Аннотация</h3>
+                        <p>Эта книга о том, как управляют продажами наиболее успешные организации по всему миру. Вы узнаете о восьми стратегиях, сформулированных автором на основе изучения опыта компаний из списка Fortune 500, которые регулярно опережают среднеотраслевые показатели и превосходят все прогнозы, демонстрируя небывалый рост. Эти стратегии универсальны и применяются всеми специалистами высшего класса. Мастера продаж рассказывают, как реально добиться роста продаж, получить превосходные результаты и обогнать конкурентов. Они наращивают темпы роста продаж до невероятно высокого уровня, не полагаясь на громкие рекламные кампании, изменения в экономической ситуации в том или ином регионе или самостоятельную деятельность продавцов. Мастера продаж применяют на практике восемь передовых стратегий, использование которых позволяет достичь впечатляющих результатов.</p>
+                    </div>
+                    <div class="book-details-modal">
+                        <div class="detail-item">
+                            <div class="detail-label">Год издания</div>
+                            <div class="detail-value">2012</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Количество страниц</div>
+                            <div class="detail-value">288</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Издательство</div>
+                            <div class="detail-value">Манн, Иванов и Фербер</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary">Читать онлайн</button>
+                <button class="btn-secondary" onclick="closeBookModal()">Вернуться к списку</button>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        <div class="container">
+            <p>Казахстанская ассоциация профессиональных маркетологов</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Астана 2023</p>
+        </div>
+    </footer>
+
+    <script>
+  
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMain = document.querySelector('.nav-main');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMain.style.display = navMain.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        const bookCards = document.querySelectorAll('.book-card');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.6s ease forwards';
+                    const index = Array.from(bookCards).indexOf(entry.target);
+                    entry.target.style.animationDelay = (index * 0.1) + 's';
+                }
+            });
+        }, observerOptions);
+
+        bookCards.forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+
+    
+        function openBookModal(bookId) {
+            document.getElementById(bookId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookModal() {
+            const modals = document.querySelectorAll('.book-modal');
+            modals.forEach(modal => {
+                modal.classList.remove('active');
+            });
+            document.body.style.overflow = 'auto';
+        }
+
+   
+        document.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.book-modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    closeBookModal();
+                }
+            });
+        });
+
+    
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeBookModal();
+            }
+        });
+
+        const pageBtns = document.querySelectorAll('.page-btn');
+        
+        pageBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                pageBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+    <script src="/script.js"></script>
+</body>
+</html>

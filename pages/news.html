@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости - Казахстанская ассоциация профессиональных маркетологов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --primary-light: #3a6bc8;
+            --secondary: #f8f9fa;
+            --accent: #ff6b35;
+            --accent-light: #ff8a65;
+            --dark: #2d3748;
+            --light: #ffffff;
+            --gray: #718096;
+            --gradient: linear-gradient(135deg, #2c5aa0 0%, #3a6bc8 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6b35 0%, #ff8a65 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(44, 90, 160, 0.05);
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+        
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 10%;
+            animation-delay: 6s;
+        }
+        
+        .shape-4 {
+            width: 180px;
+            height: 180px;
+            top: 20%;
+            left: 70%;
+            animation-delay: 9s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(10px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+        }
+        
+        
+        .glass-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(44, 90, 160, 0.1);
+            z-index: 1000;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Main Navigation */
+        .nav-main {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+            margin-left: 20px;
+        }
+
+        .lang-btn {
+            padding: 5px 10px;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* News Page Styles - Updated like agartu.kz */
+        .news-hero {
+            background: var(--gradient);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .news-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .news-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .news-content {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+        
+        .news-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        /* Updated News Card Style like agartu.kz */
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+        
+        .news-date-overlay {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            backdrop-filter: blur(10px);
+        }
+        
+        .news-content-wrapper {
+            padding: 25px;
+        }
+        
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .news-views {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .news-category {
+            background: var(--gradient);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .news-excerpt {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .news-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .news-link:hover {
+            color: var(--accent-light);
+            transform: translateX(5px);
+        }
+        
+        .news-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        
+        .page-btn {
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .nav-main {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .news-hero {
+                padding: 120px 0 60px;
+                margin-top: 60px;
+            }
+            
+            .news-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .news-hero p {
+                font-size: 1rem;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .news-content-wrapper {
+                padding: 20px;
+            }
+            
+            .news-title {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .news-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .news-image {
+                height: 180px;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+
+   <header class="glass-header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <div style="font-weight: 900; font-size: 30px;">KAMP</div>
+            </a>
+            
+            <nav class="nav-main">
+                <a href="/?lang=ru" class="nav-link">Главная</a>
+                <a href="./news.html" class="nav-link">Новости</a>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Обучение</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-submenu">
+                            <a href="#?lang=ru" class="dropdown-item dropdown-toggle">Шаблоны для маркетологов</a>
+                            <div class="dropdown-submenu-content">
+                                <a href="/project/templates/powerpoint-templates.html" class="dropdown-item">Шаблоны Microsoft Office PowerPoint для презентаций</a>
+                                <a href="/project/templates/question.html" class="dropdown-item">Шаблоны анкет для опросов</a>
+                                <a href="/project/templates/marketing-analysis.html" class="dropdown-item">Шаблоны маркетинговых анализов</a>
+                                <a href="/project/templates/marketing-plans.html" class="dropdown-item">Шаблоны маркетинговых планов</a>
+                                <a href="/project/templates/sales-analysis.html" class="dropdown-item">Шаблоны анализа продаж</a>
+                                <a href="/project/templates/briefs.html" class="dropdown-item">Шаблоны брифов</a>
+                            </div>
+                        </div>
+                        <a href="./library.html" class="dropdown-item">Литература</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./about.html" class="nav-link">О Нас</a>
+                    <div class="dropdown-menu">
+                        <a href="./deyatelnost.html" class="dropdown-item">Деятельность ассоциации</a>
+                        <a href="./ustav.html" class="dropdown-item">Устав</a>
+                        <a href="./about.html" class="dropdown-item">Структура</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./contact.html" class="nav-link">Контакты</a>
+                    <div class="dropdown-menu">
+                        <a href="./contact.html" class="dropdown-item">Обратная связь</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Проекты</a>
+                    <div class="dropdown-menu">
+                        <a href="./vystavka.html" class="dropdown-item">Выставки</a>
+                        <a href="./seminar.html" class="dropdown-item">Семинары</a>
+                        <a href="./images.html" class="dropdown-item">Фотогалерея</a>
+                        <a href="./images.html" class="dropdown-item">Видеоархив</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="lang-switcher">
+                <a href="/?lang=ru" class="lang-btn">RU</a>
+                <a href="/?lang=kz" class="lang-btn">KZ</a>
+                <a href="/?lang=en" class="lang-btn">EN</a>
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </div>
+</header>
+
+
+    <section class="news-hero">
+        <div class="container">
+            <h1>Новости</h1>
+            <p>Актуальные события и мероприятия Казахстанской ассоциации профессиональных маркетологов</p>
+        </div>
+    </section>
+
+    <!-- News Content -->
+    <section class="news-content">
+        <div class="news-container">
+           
+            <div class="news-grid">
+                <!-- Новость 1 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://agartu.kz/files/sites/1480487029313134/news/1763652067440415.jpg" alt="Приказ об итогах">
+                        <div class="news-date-overlay">24.11.2025</div>
+                    </div>
+                    <div class="news-content-wrapper">
+                        <div class="news-meta">
+                          
+                            <div class="news-category">Официально</div>
+                        </div>
+                        <h3 class="news-title">Приказ об итогах от 24.11.25</h3>
+                        <p class="news-excerpt">Опубликован официальный приказ об итогах деятельности ассоциации за текущий период. Документ содержит информацию о достижениях, результатах работы и планах на будущее.</p>
+                      <a href="./news.detail.html?id=news1" class="news-link">Подробнее →</a>
+                    </div>
+                </div>
+
+                <!-- Новость 2 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://agartu.kz/files/sites/1459273204820373/news/1763959624664542.jfif" alt="Акция в голубом">
+                        <div class="news-date-overlay">20.11.2025</div>
+                    </div>
+                    <div class="news-content-wrapper">
+                        <div class="news-meta">
+                           
+                            <div class="news-category">Мероприятия</div>
+                        </div>
+                        <h3 class="news-title">Акция в голубом</h3>
+                        <p class="news-excerpt">Сегодня, 20 ноября, в нашей ассоциации прошла «Акция в голубом», посвящённая важной социальной теме. Участники и члены ассоциации приняли активное участие в мероприятии.</p>
+                     <a href="./news.detail.html?id=news2" class="news-link">Подробнее →</a>
+                    </div>
+                </div>
+
+                <!-- Новость 3 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://agartu.kz/files/sites/1459273204820373/news/1763959023836429.jfif" alt="Викторина">
+                        <div class="news-date-overlay">19.11.2025</div>
+                    </div>
+                    <div class="news-content-wrapper">
+                        <div class="news-meta">
+                           
+                            <div class="news-category">Образование</div>
+                        </div>
+                        <h3 class="news-title">Викторина по маркетингу</h3>
+                        <p class="news-excerpt">Сегодня прошла викторина среди участников ассоциации. Мероприятие способствовало развитию интеллектуальных способностей и командного духа участников.</p>
+                       <a href="./news.detail.html?id=news3" class="news-link">Подробнее →</a>
+                    </div>
+                </div>
+
+                <!-- Новость 4 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://agartu.kz/files/sites/1459273193157717/news/1763872371789389.jpg" alt="Поздравления">
+                        <div class="news-date-overlay">17.11.2025</div>
+                    </div>
+                    <div class="news-content-wrapper">
+                        <div class="news-meta">
+                            
+                            <div class="news-category">Достижения</div>
+                        </div>
+                        <h3 class="news-title">Поздравляем наших партнеров</h3>
+                        <p class="news-excerpt">Девочки продемонстрировали отличную игру, командный дух и настоящую силу характера. Мы гордимся вашим стремлением к победе и желаем новых спортивных достижений!</p>
+                       <a href="./news.detail.html?id=news4" class="news-link">Подробнее →</a>
+                    </div>
+                </div>
+
+                <!-- Новость 5 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://agartu.kz/files/sites/1459273193157717/news/1763872267472557.jpg" alt="Патриотическая акция">
+                        <div class="news-date-overlay">18.10.2025</div>
+                    </div>
+                    <div class="news-content-wrapper">
+                        <div class="news-meta">
+                           
+                            <div class="news-category">События</div>
+                        </div>
+                        <h3 class="news-title">Патриотическая акция</h3>
+                        <p class="news-excerpt">Сегодня, 18 октября, в нашей ассоциации прошла патриотическая акция, направленная на воспитание патриотизма и уважения к истории страны среди участников.</p>
+                        <a href="./news.detail.html?id=news5" class="news-link">Подробнее →</a>
+                    </div>
+                </div>
+
+                <!-- Новость 6 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://agartu.kz/files/sites/1459273193157717/news/1763872187521621.jpg" alt="Финансовая грамотность">
+                        <div class="news-date-overlay">15.10.2025</div>
+                    </div>
+                    <div class="news-content-wrapper">
+                        <div class="news-meta">
+                           
+                            <div class="news-category">Обучение</div>
+                        </div>
+                        <h3 class="news-title">Семинар по финансовой грамотности</h3>
+                        <p class="news-excerpt">Сегодня учащиеся нашей школы приняли участие в просмотре фильма, посвящённого теме финансовой грамотности.
+Ребята узнали, как правильно распоряжаться деньгами, зачем важно планировать бюджет и какие ошибки чаще всего совершают начинающие потребители.
+Фильм помог понять, что финансовая грамотность — это не просто знание о деньгах, а важный навык, который пригодится каждому в жизни</p>
+                       <a href="./news.detail.html?id=news6" class="news-link">Подробнее →</a>
+                    </div>
+                </div>
+
+                <!-- Новость 7 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://agartu.kz/files/sites/1459273193157717/news/1763872072138693.jpg" alt="Круглый стол">
+                        <div class="news-date-overlay">12.10.2025</div>
+                    </div>
+                    <div class="news-content-wrapper">
+                        <div class="news-meta">
+                           
+                            <div class="news-category">Конференции</div>
+                        </div>
+                        <h3 class="news-title">Круглый стол "Современные тренды маркетинга"</h3>
+                        <p class="news-excerpt">Прошёл круглый стол "Современные тренды маркетинга". Участники обсудили эффективные методы продвижения и новые подходы в digital-маркетинге.</p>
+                        <a href="./news.detail.html?id=news7" class="news-link">Подробнее →</a>
+                    </div>
+                </div>
+
+                <!-- Новость 8 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://cdn1.kdt.kz/files/sites/1459273193157717/files/%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8/%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%B0.jpg?_t=1763871924" alt="Беседа">
+                        <div class="news-date-overlay">10.10.2025</div>
+                    </div>
+                    <div class="news-content-wrapper">
+                        <div class="news-meta">
+                           
+                            <div class="news-category">Встречи</div>
+                        </div>
+                        <h3 class="news-title">Встреча с экспертами маркетинга</h3>
+                        <p class="news-excerpt">В ходе встречи учащиеся узнали о количестве и особенностях конфессий, зарегистрированных в Казахстане, а также в формате живого диалога обсудили жизненные ситуации и вопросы, связанные с религией. Каждый участник смог высказать своё мнение и принять участие в обсуждении.
+Подобные мероприятия способствуют развитию духовной культуры школьников и укреплению ценностей мира, взаимопонимания и согласия в обществе.</p>
+                        <a href="./news.detail.html?id=news8" class="news-link">Подробнее →</a>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Пагинация -->
+            <div class="news-pagination">
+                <a href="#" class="page-btn active">1</a>
+                <a href="#" class="page-btn">2</a>
+                <a href="#" class="page-btn">3</a>
+                <a href="#" class="page-btn">→</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Казахстанская ассоциация профессиональных маркетологов</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Астана 2023</p>
+        </div>
+    </footer>
+
+    <script>
+   
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+      
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMain = document.querySelector('.nav-main');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMain.style.display = navMain.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+ 
+        const newsCards = document.querySelectorAll('.news-card');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.6s ease forwards';
+                    const index = Array.from(newsCards).indexOf(entry.target);
+                    entry.target.style.animationDelay = (index * 0.1) + 's';
+                }
+            });
+        }, observerOptions);
+
+        newsCards.forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+
+        // Pagination functionality
+        const pageBtns = document.querySelectorAll('.page-btn');
+        
+        pageBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                pageBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+    <script src="/script.js"></script>
+</body>
+</html>

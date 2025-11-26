@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Альтернативы наружной рекламе | KAMP - Казахстанская ассоциация маркетологов</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --primary-light: #3a6bc8;
+            --secondary: #f8f9fa;
+            --accent: #ff6b35;
+            --accent-light: #ff8a65;
+            --dark: #2d3748;
+            --light: #ffffff;
+            --gray: #718096;
+            --gray-light: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape-1 { 
+            width: 200px; 
+            height: 200px; 
+            top: 15%; 
+            left: 10%; 
+            background: radial-gradient(circle, rgba(44, 90, 160, 0.1) 0%, rgba(44, 90, 160, 0.02) 70%);
+            animation-delay: 0s;
+        }
+        .shape-2 { 
+            width: 150px; 
+            height: 150px; 
+            top: 65%; 
+            right: 15%; 
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.08) 0%, rgba(255, 107, 53, 0.01) 70%);
+            animation-delay: -3s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -30px) rotate(5deg); }
+            50% { transform: translate(-15px, 20px) rotate(-3deg); }
+            75% { transform: translate(25px, 15px) rotate(2deg); }
+        }
+
+        /* Header Styles */
+        .glass-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(44, 90, 160, 0.1);
+            z-index: 1000;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(44, 90, 160, 0.85) 0%, rgba(58, 107, 200, 0.85) 100%), url('https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 100px 0;
+            background: var(--secondary);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .problem-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .problem-text {
+            flex: 1;
+        }
+
+        .problem-text h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .problem-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .problem-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Solutions Section */
+        .solutions-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .solution-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-light);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .solution-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .solution-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .solution-card:hover .solution-image img {
+            transform: scale(1.1);
+        }
+
+        .solution-content {
+            padding: 25px;
+        }
+
+        .solution-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .solution-content h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .solution-content p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .solution-stats {
+            background: var(--primary-light);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* Comparison Section */
+        .comparison-section {
+            padding: 100px 0;
+            background: var(--secondary);
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: 50px;
+        }
+
+        .table-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            font-weight: 600;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            align-items: center;
+        }
+
+        .table-row:nth-child(even) {
+            background: rgba(44, 90, 160, 0.03);
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .rating {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .problem-content {
+                flex-direction: column;
+            }
+            
+            .table-header, .table-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .table-header div:nth-child(3),
+            .table-row div:nth-child(3),
+            .table-header div:nth-child(4),
+            .table-row div:nth-child(4) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 150px 0 80px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  
+    <div class="animated-bg">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+    </div>
+
+   <header class="glass-header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <div style="font-weight: 900; font-size: 30px;">KAMP</div>
+            </a>
+            
+            <nav class="nav-main">
+                <a href="/?lang=ru" class="nav-link">Главная</a>
+                <a href="./news.html" class="nav-link">Новости</a>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Обучение</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-submenu">
+                            <a href="#?lang=ru" class="dropdown-item dropdown-toggle">Шаблоны для маркетологов</a>
+                            <div class="dropdown-submenu-content">
+                                <a href="/project/templates/powerpoint-templates.html" class="dropdown-item">Шаблоны Microsoft Office PowerPoint для презентаций</a>
+                                <a href="/project/templates/question.html" class="dropdown-item">Шаблоны анкет для опросов</a>
+                                <a href="/project/templates/marketing-analysis.html" class="dropdown-item">Шаблоны маркетинговых анализов</a>
+                                <a href="/project/templates/marketing-plans.html" class="dropdown-item">Шаблоны маркетинговых планов</a>
+                                <a href="/project/templates/sales-analysis.html" class="dropdown-item">Шаблоны анализа продаж</a>
+                                <a href="/project/templates/briefs.html" class="dropdown-item">Шаблоны брифов</a>
+                            </div>
+                        </div>
+                        <a href="./library.html" class="dropdown-item">Литература</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./about.html" class="nav-link">О Нас</a>
+                    <div class="dropdown-menu">
+                        <a href="./deyatelnost.html" class="dropdown-item">Деятельность ассоциации</a>
+                        <a href="./ustav.html" class="dropdown-item">Устав</a>
+                        <a href="./about.html" class="dropdown-item">Структура</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="./contact.html" class="nav-link">Контакты</a>
+                    <div class="dropdown-menu">
+                        <a href="./contact.html" class="dropdown-item">Обратная связь</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="#?lang=ru" class="nav-link">Проекты</a>
+                    <div class="dropdown-menu">
+                        <a href="./vystavka.html" class="dropdown-item">Выставки</a>
+                        <a href="./seminar.html" class="dropdown-item">Семинары</a>
+                        <a href="./images.html" class="dropdown-item">Фотогалерея</a>
+                        <a href="./images.html" class="dropdown-item">Видеоархив</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="lang-switcher">
+                <a href="/?lang=ru" class="lang-btn">RU</a>
+                <a href="/?lang=kz" class="lang-btn">KZ</a>
+                <a href="/?lang=en" class="lang-btn">EN</a>
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </div>
+</header>
+
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Альтернативы наружной рекламе в современных условиях</h1>
+                <p>Эффективные решения для маркетологов в условиях ограничений на наружную рекламу</p>
+                <a href="#solutions" class="cta-button">Узнать о решениях</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Проблема современного маркетинга</h2>
+                <p>Наружная реклама становится менее доступной, но потребность в эффективных каналах коммуникации только растет</p>
+            </div>
+            
+            <div class="problem-content">
+                <div class="problem-text">
+                    <h3>Сокращение возможностей для наружной рекламы</h3>
+                    <p>На улицах больших городов становится всё меньше наружной рекламы. С одной стороны – это хорошо. Центры городов приобретают аутентичный вид, очищаются от излишнего рекламного шума.</p>
+                    <p>Но что в таком случае делать рекламодателям? Есть ли альтернативы одному из самых эффективных и, безусловно, самых древних видов рекламы?</p>
+                    <p>Количество площадей для размещения наружной рекламы сокращается, а цена соответственно растёт. Задачей маркетологов является оптимизация расходов клиента, обеспечение качества и эффективности контакта с целевой аудиторией.</p>
+                </div>
+                <div class="problem-image">
+                    <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Городская среда с ограниченной рекламой">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions-section" id="solutions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Эффективные альтернативы</h2>
+                <p>Современные решения, которые помогут достичь ваших маркетинговых целей</p>
+            </div>
+            
+            <div class="solutions-grid">
+                <!-- Solution 1 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/32324.png" alt="Реклама на транспорте">
+                    </div>
+                    <div class="solution-content">
+                        <div class="solution-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h3>Реклама на транспорте</h3>
+                        <p>Движущаяся реклама получает в пять раз больше внимания, чем статичный формат. Среди преимуществ - охват и возможность сегментировать ЦА по районам города.</p>
+                        <div class="solution-stats">
+                            <i class="fas fa-chart-line"></i> На 50% больше внимания
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Solution 2 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/32323.png" alt="INDOOR-реклама">
+                    </div>
+                    <div class="solution-content">
+                        <div class="solution-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>INDOOR-реклама</h3>
+                        <p>Indoor-реклама является одним из динамично растущих сегментов рекламного рынка. Ежегодно по оценкам экспертов АКАР рынок растет в среднем на 30%.</p>
+                        <div class="solution-stats">
+                            <i class="fas fa-users"></i> 63% покупателей совершают целевые действия
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Solution 3 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="http://kamp.kz/files/sites/1369648304051529/files/32325.png" alt="Мобильный маркетинг">
+                    </div>
+                    <div class="solution-content">
+                        <div class="solution-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Мобильный маркетинг</h3>
+                        <p>С помощью SMS-рассылок вы можете донести ваше предложение напрямую клиенту в любой момент. Эффективный канал для информирования и рекламы.</p>
+                        <div class="solution-stats">
+                            <i class="fas fa-bullseye"></i> Прямой контакт с клиентом
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Сравнение эффективности</h2>
+                <p>Как разные форматы рекламы показывают себя в современных условиях</p>
+            </div>
+            
+            <div class="comparison-table">
+                <div class="table-header">
+                    <div>Формат рекламы</div>
+                    <div>Охват</div>
+                    <div>Стоимость</div>
+                    <div>Эффективность</div>
+                </div>
+                
+                <div class="table-row">
+                    <div>Традиционная наружная реклама</div>
+                    <div>Высокий</div>
+                    <div>Высокая</div>
+                    <div><span class="rating">7/10</span></div>
+                </div>
+                
+                <div class="table-row">
+                    <div>Реклама на транспорте</div>
+                    <div>Высокий</div>
+                    <div>Средняя</div>
+                    <div><span class="rating">8/10</span></div>
+                </div>
+                
+                <div class="table-row">
+                    <div>INDOOR-реклама</div>
+                    <div>Средний</div>
+                    <div>Средняя</div>
+                    <div><span class="rating">9/10</span></div>
+                </div>
+                
+                <div class="table-row">
+                    <div>Мобильный маркетинг</div>
+                    <div>Точечный</div>
+                    <div>Низкая</div>
+                    <div><span class="rating">8/10</span></div>
+                </div>
+                
+                <div class="table-row">
+                    <div>Цифровые экраны</div>
+                    <div>Средний</div>
+                    <div>Высокая</div>
+                    <div><span class="rating">7/10</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Готовы найти оптимальное решение для вашего бизнеса?</h2>
+            <p>Наши эксперты помогут разработать эффективную рекламную стратегию с использованием современных альтернатив наружной рекламы</p>
+            <div class="cta-buttons">
+                <a href="./contact.html" class="cta-button">Получить консультацию</a>
+    
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Казахстанская ассоциация профессиональных маркетологов</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Астана 2023</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+    </script>
+    <script src="/script.js"></script>
+</body>
+</html>
